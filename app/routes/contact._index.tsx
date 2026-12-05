@@ -4,7 +4,7 @@ import type { ActionFunctionArgs, MetaFunction } from "@vercel/remix";
 import { json } from "@vercel/remix";
 import clsx from "clsx";
 import { HoneypotInputs } from "remix-utils/honeypot/react";
-import type { ValidatorData } from "remix-validated-form";
+import type { Validator, ValidatorData } from "remix-validated-form";
 import {
   useIsSubmitting,
   ValidatedForm,
@@ -40,7 +40,8 @@ const schema = z.object({
     .max(1000, "お問い合わせ内容が長すぎます"),
 });
 
-const clientValidator = withZod(schema);
+// @remix-validated-form/with-zod types still target zod v3, so infer the type here.
+const clientValidator = withZod(schema) as Validator<z.infer<typeof schema>>;
 
 export const meta: MetaFunction = () => [
   ...getMeta({

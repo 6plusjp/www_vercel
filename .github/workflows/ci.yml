@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       # Required by app/utils/session.server.ts at startup (value only needs
       # to be non-empty for the E2E run).
